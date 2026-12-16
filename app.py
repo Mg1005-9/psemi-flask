@@ -34,6 +34,20 @@ def create():
 
     return redirect("/")
 
+# タスク編集画面の表示・更新
+@app.route("/update/<int:id>", methods=["GET", "POST"])
+def update(id):
+    task = Todo.query.get_or_404(id)
+
+    if request.method == "POST":
+        task.title = request.form.get("title")
+        task.details = request.form.get("details")
+
+        db.session.commit()
+        return redirect("/")
+
+    return render_template("update.html", task=task)
+
 
 # タスク削除
 @app.route("/delete/<int:id>")
